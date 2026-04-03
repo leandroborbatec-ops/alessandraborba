@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alessandra Borba | Acupuntura & Psicologia</title>
+    
+    <style>
+        /* --- VARIÁVEIS E RESET --- */
+        :root {
+            --acu-primary: #556b2f;
+            --acu-light: #f4f1ea;
+            --psi-primary: #4682b4;
+            --psi-light: #e6f2f5;
+            --text-dark: #2d2d2d;
+            --text-light: #666;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- HERO SPLIT SECTION --- */
+        .hero-split {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        .side {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .side-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+            z-index: 1;
+            filter: grayscale(20%);
+        }
+
+        .side-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        /* Config Acupuntura */
+        .acu .side-bg { background-image: url('acu_hero.jpg'); }
+        .acu .side-overlay { background-color: rgba(85, 107, 47, 0.75); }
+        
+        /* Config Psicologia */
+        .psi .side-bg { background-image: url('psi_hero.jpg'); }
+        .psi .side-overlay { background-color: rgba(70, 130, 180, 0.75); }
+
+        .side-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .side-content h1 { font-size: 3rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px; }
+        .side-content p { font-size: 1.1rem; margin-bottom: 25px; font-weight: 300; }
+
+        .btn-hero {
+            padding: 12px 35px;
+            border: 2px solid var(--white);
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .btn-hero:hover { background: var(--white); }
+        .acu .btn-hero:hover { color: var(--acu-primary); }
+        .psi .btn-hero:hover { color: var(--psi-primary); }
+
+        /* Interação de Hover Desktop */
+        @media (min-width: 769px) {
+            .hero-split:hover .side { flex: 0.7; }
+            .side:hover { flex: 1.3 !important; }
+            .side:hover .side-bg { transform: scale(1.05); filter: grayscale(0); }
+            .side:hover .side-overlay { background-color: rgba(0,0,0,0.2); }
+        }
+
+        /* --- SEÇÕES DE CONTEÚDO --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 100px 20px; }
+        
+        .grid-detail {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .grid-detail.reverse { direction: rtl; }
+        .grid-detail.reverse .text-block { direction: ltr; }
+
+        .img-box img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: block;
+        }
+
+        .text-block h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--text-dark); }
+        .text-block p { font-size: 1.1rem; color: var(--text-light); margin-bottom: 20px; }
+        
+        .experience-list { list-style: none; }
+        .experience-list li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .experience-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .acu-text li::before { color: var(--acu-primary); }
+        .psi-text li::before { color: var(--psi-primary); }
+
+        /* --- FOOTER / CONTATO --- */
+        footer {
+            background: #1a1a1a;
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .contact-wrap h2 { font-size: 2rem; margin-bottom: 10px; }
+        .contact-wrap p { opacity: 0.7; margin-bottom: 40px; }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .c-card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px 40px;
+            border-radius: 50px;
+            color: var(--white);
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+        }
+
+        .c-card:hover { background: var(--white); color: #1a1a1a; transform: translateY(-5px); }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .hero-split { flex-direction: column; height: auto; }
+            .side { height: 50vh; flex: none; }
+            .side-content h1 { font-size: 2.2rem; }
+            
+            .grid-detail { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+            .grid-detail.reverse { direction: ltr; }
+            .container { padding: 60px 20px; }
+            .text-block h2 { font-size: 1.8rem; }
+            .experience-list li { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="hero-split">
+        <section class="side acu" onclick="location.href='#acupuntura'">
+            <div class="side-bg"></div>
+            <div class="side-overlay"></div>
+            <div class="side-content">
+                <h1>Acupuntura</h1>
+                <p>Equilíbrio milenar para o corpo físico.</p>
+                <a href="#acupuntura" class="btn-hero">Ver Experiência</a>
+            </div>
+        </section>
+
+        <section class="side psi" onclick="location.href='#psicologia'">
+            <div class="side-bg"></div>
+            <div class="side-overlay"></div>
+            <div class="side-content">
+                <h1>Psicologia</h1>
+                <p>Cuidado e acolhimento para a mente.</p>
+                <a href="#psicologia" class="btn-hero">Conhecer Trabalho</a>
+            </div>
+        </section>
+    </main>
+
+    <article id="acupuntura" class="container">
+        <div class="grid-detail">
+            <div class="img-box">
+                <img src="perfil_acu.jpg" alt="Foto Profissional Acupuntura">
+            </div>
+            <div class="text-block acu-text">
+                <h2>Experiência em Acupuntura</h2>
+                <p>Com formação em Medicina Tradicional Chinesa, atuo no alívio de dores, controle de estresse e melhora da qualidade de vida através de pontos energéticos.</p>
+                <ul class="experience-list">
+                    <li>Pós-graduação em Acupuntura Clínica</li>
+                    <li>Especialista em Tratamento de Dores Crônicas</li>
+                    <li>Atuação com foco em Saúde da Mulher</li>
+                    <li>Experiência em Auriculoterapia e Ventosaterapia</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+
+    <div style="width: 100%; height: 1px; background: #eee;"></div>
+
+    <article id="psicologia" class="container">
+        <div class="grid-detail reverse">
+            <div class="img-box">
+                <img src="perfil_psi.jpg" alt="Foto Profissional Psicóloga">
+            </div>
+            <div class="text-block psi-text">
+                <h2>Experiência em Psicologia</h2>
+                <p>Como psicóloga (CRP [NÚMERO]), busco oferecer um ambiente de escuta ética e sensível, auxiliando no processo de autoconhecimento e enfrentamento de conflitos emocionais.</p>
+                <ul class="experience-list">
+                    <li>Atuação Clínica em [Sua Abordagem, ex: Psicanálise]</li>
+                    <li>Experiência em Transtornos de Ansiedade e Depressão</li>
+                    <li>Atendimento focado em Adolescentes e Adultos</li>
+                    <li>Mestre em Saúde Mental e Bem-estar</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+
+    <footer>
+        <div class="contact-wrap" id="contato">
+            <h2>Alessandra Borba</h2>
+            <p>Corpo e mente em harmonia. Entre em contato para agendamentos.</p>
+            
+            <div class="contact-info">
+                <a href="mailto:contato@email.com.br" class="c-card">
+                    contato@email.com.br
+                </a>
+                <a href="https://wa.me/5521999999999" class="c-card" target="_blank">
+                    WhatsApp: (21) 99999-9999
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
